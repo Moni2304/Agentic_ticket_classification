@@ -1,0 +1,110 @@
+[
+  {
+    "id": "CT-1001",
+    "subject": "VPN disconnects every few minutes on Windows",
+    "description": "User reports the corporate VPN client (GlobalProtect) drops the connection every 5-10 minutes while working from home on Windows 11, forcing a manual reconnect.",
+    "category": "Network / VPN",
+    "resolution": "Root cause was the Windows Wi-Fi adapter power-saving setting disconnecting idle network interfaces. Fix: Device Manager > Network adapters > Wi-Fi adapter > Power Management tab > uncheck 'Allow the computer to turn off this device to save power'. Also set the VPN client's idle timeout to 0 in GlobalProtect settings. Issue did not recur after applying both changes.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["vpn", "windows", "globalprotect", "connectivity"]
+  },
+  {
+    "id": "CT-1002",
+    "subject": "Cannot log in - 'account locked' after password reset",
+    "description": "User reset their password via the self-service portal but now gets 'account locked, contact administrator' when trying to log into their laptop and email.",
+    "category": "Account / Access",
+    "resolution": "The self-service reset didn't propagate to the on-prem AD in time due to sync lag with Azure AD Connect. Fix: manually triggered an AD Connect delta sync, then unlocked the account in Active Directory Users and Computers. Advised user to wait 2-3 minutes after a self-service reset before attempting to log in.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["login", "password", "account-locked", "active-directory"]
+  },
+  {
+    "id": "CT-1003",
+    "subject": "New hire needs access to Salesforce and Slack",
+    "description": "Manager is requesting standard onboarding access (Salesforce, Slack, email, VPN) for a new hire starting Monday.",
+    "category": "Access Request",
+    "resolution": "Provisioned via the standard onboarding checklist: created AD account, added to 'Sales-Team' and 'All-Staff' groups (which auto-grant Salesforce and Slack via SSO), issued VPN certificate. Confirmed access with new hire on day 1.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["onboarding", "access-request", "salesforce", "slack"]
+  },
+  {
+    "id": "CT-1004",
+    "subject": "Laptop running extremely slow after latest OS update",
+    "description": "User's laptop became very slow (high disk usage, fans running constantly) after installing the latest Windows update two days ago.",
+    "category": "Performance",
+    "resolution": "The Windows Update triggered a full re-index of Windows Search combined with a stuck Defender full scan. Fix: paused Windows Search indexing temporarily, let the Defender scan complete overnight, then re-enabled indexing. Also cleared the Windows Update cache (SoftwareDistribution folder) since it had ballooned to 12GB. Performance returned to normal after these steps and a restart.",
+    "resolved_by": "IT Support Tier 2",
+    "tags": ["performance", "windows-update", "slow-laptop"]
+  },
+  {
+    "id": "CT-1005",
+    "subject": "Printer on 3rd floor not showing up on network",
+    "description": "The shared HP LaserJet on the 3rd floor is no longer visible in the printer list for anyone on that floor since this morning.",
+    "category": "Hardware",
+    "resolution": "The printer's static IP had been reassigned by DHCP after a router reboot over the weekend, causing a conflict. Fix: re-applied the static IP reservation in the DHCP server for the printer's MAC address, power-cycled the printer, and re-shared it. Confirmed visible from three different floor-3 machines.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["printer", "network", "hardware", "dhcp"]
+  },
+  {
+    "id": "CT-1006",
+    "subject": "Unable to install approved software - permission denied",
+    "description": "User is trying to install the company-approved version of Slack from the Software Center but gets a 'permission denied' error and the install never completes.",
+    "category": "Software Installation",
+    "resolution": "The user's local profile had a corrupted permissions entry on the Program Files directory from a previous failed install. Fix: ran the installer as administrator once to reset the ACLs, then reinstalled normally through Software Center. Verified with `icacls` that permissions were restored to default.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["software-install", "permissions", "slack"]
+  },
+  {
+    "id": "CT-1007",
+    "subject": "Invoice amount looks incorrect on latest billing statement",
+    "description": "Customer says their monthly invoice shows a charge for 15 licenses but they only have 12 active seats.",
+    "category": "Billing",
+    "resolution": "Confirmed with the billing system that 3 seats were deactivated mid-cycle but proration hadn't been applied yet due to a batch job that runs on the 1st. Issued a manual credit for the prorated difference and confirmed the next invoice will reflect 12 seats correctly.",
+    "resolved_by": "Billing Support",
+    "tags": ["billing", "invoice", "licenses"]
+  },
+  {
+    "id": "CT-1008",
+    "subject": "Two-factor authentication codes not arriving via SMS",
+    "description": "User isn't receiving the 2FA text message codes when logging into the company portal, tried twice over 20 minutes.",
+    "category": "Account / Access",
+    "resolution": "Carrier-side SMS delay, confirmed via the auth provider's delivery logs showing the messages were sent but delayed ~25 minutes. Advised user to switch their 2FA method to the Authenticator app instead of SMS for reliability, and walked them through re-enrollment. No underlying system issue.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["2fa", "mfa", "login", "sms"]
+  },
+  {
+    "id": "CT-1009",
+    "subject": "Email attachments larger than 10MB keep bouncing",
+    "description": "User cannot send a 14MB PDF to an external client; gets an NDR (non-delivery report) about attachment size.",
+    "category": "Email",
+    "resolution": "Confirmed the org-wide Exchange Online transport rule caps outbound attachments at 10MB. This is a policy decision, not a fault. Provided the user a SharePoint sharing link workflow instead and added a note to the KB article on large-file sharing.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["email", "exchange", "attachments"]
+  },
+  {
+    "id": "CT-1010",
+    "subject": "Monitor flickering intermittently when connected via HDMI",
+    "description": "External monitor flickers randomly every few minutes, only when connected via HDMI; using DisplayPort seems fine on a different cable that was tried briefly.",
+    "category": "Hardware",
+    "resolution": "Diagnosed as a faulty HDMI cable after swapping cables reproduced/fixed the issue consistently. Replaced with a new certified high-speed HDMI cable from IT stock. Confirmed no flicker over a full day of use.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["monitor", "hdmi", "hardware", "display"]
+  },
+  {
+    "id": "CT-1011",
+    "subject": "Shared drive access request for finance folder",
+    "description": "Employee moving teams needs access to the Finance shared drive and to be removed from the old Marketing shared drive.",
+    "category": "Access Request",
+    "resolution": "Removed user from 'Marketing-ShareRW' AD group and added to 'Finance-ShareRW' per the manager-approved transfer request. Verified access to \\\\fileserver\\Finance and loss of access to \\\\fileserver\\Marketing.",
+    "resolved_by": "IT Support Tier 1",
+    "tags": ["access-request", "shared-drive", "permissions"]
+  },
+  {
+    "id": "CT-1012",
+    "subject": "Application crashes on launch after macOS update",
+    "description": "Internal reporting tool crashes immediately on launch after updating to the latest macOS version, worked fine before the update.",
+    "category": "Software / Compatibility",
+    "resolution": "The app's bundled library wasn't yet notarized for the new macOS security requirements. Fix: pushed an updated build of the internal tool (v4.2.1) that resolved the compatibility issue, distributed via the internal app catalog. Users who installed the update confirmed the crash was resolved.",
+    "resolved_by": "IT Support Tier 2",
+    "tags": ["macos", "crash", "compatibility", "internal-tool"]
+  }
+]
